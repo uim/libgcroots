@@ -224,6 +224,10 @@ mark_fake_frames(GCROOTS_context *ctx, void **start, void **end)
     void *fake_start, *fake_end;
     void *last_fake_start = NULL;
 
+    /* GCROOTS_is_protected() has already found it in the real stack. */
+    if (ctx->mark == find_obj && found)
+        return;
+
     fake_stack = __asan_get_current_fake_stack();
     if (!fake_stack)
         return;
