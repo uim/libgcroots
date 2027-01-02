@@ -1,5 +1,19 @@
 # News
 
+## 0.4.0 - 2027-01-02
+
+### Improvements
+
+  * AddressSanitizer: Improved performance of `GCROOTS_is_protected()`
+    with `detect_stack_use_after_return=1`. It doesn't scan frames in
+    a fake stack when the target is found in the real stack.
+    * [uim/libgcroots#15](https://github.com/uim/libgcroots/pull/15)
+    * Patch by yamam
+
+### Thanks
+
+  * yamam
+
 ## 0.3.9 - 2026-11-22
 
 ### Improvements
